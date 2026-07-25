@@ -1,0 +1,53 @@
+window.DC_ORDERING_V2 = {
+  taxRate: 0.06,
+  status: "development",
+  categories: [
+    { id: "donuts", name: "Donuts", tagline: "Classic, filled and Charleston favorites." },
+    { id: "fancies", name: "Fancies & Pastries", tagline: "Bakery favorites with flavor choices." },
+    { id: "breakfast", name: "Breakfast", tagline: "Hot sandwiches and bagels." },
+    { id: "coffee", name: "Coffee & Drinks", tagline: "Fresh coffee, cappuccino and cold treats." },
+    { id: "cookies", name: "Cookies", tagline: "A little something extra." },
+    { id: "holes", name: "Donut Holes", tagline: "Boxes and shareable sizes." }
+  ],
+  donutFlavors: [
+    "Bavarian Donut","Blueberry Cake Donut","Boston Creme Donut","Charleston Delight Donut","Cherry Cake Donut",
+    "Chocolate Chip Donut","Chocolate Donut","Chocolate Iced Cake Donut","Chocolate Iced Ring Donut","Cinnamon Donut",
+    "Double Chocolate Angel Donut","Double Chocolate Donut","Dutch Apple Donut","Dutch Crumb Donut","French Donut",
+    "German Chocolate Donut","Graham Cracker Donut","Homecut Donut","Honey Dew Donut","Honey Dip Donut","Jelly Donut",
+    "Lemon Donut","Maple Iced Ring Donut","Peanut Butter Cup Donut","Peanut Butter Iced Ring Donut","Peanut Donut",
+    "Powdered Donut","Sour Cream Donut","Strawberry Shortcake Donut","Swiss Chocolate Donut","Toasted Coconut Donut",
+    "Vanilla Angel Donut","Vanilla Iced Chocolate Donut","Vanilla Iced Ring Donut"
+  ],
+  items: [
+    { id:"dozen-donuts", category:"donuts", name:"Dozen Donuts", price:16.20, image:"assets/images/menu/DON-001.webp", badge:"Best Seller", description:"Build a box of 12 donuts with repeated flavors allowed.", builder:{ type:"quantity", requiredTotal:12, source:"donutFlavors" } },
+    { id:"half-dozen-donuts", category:"donuts", name:"Half Dozen Donuts", price:9.60, image:"assets/images/menu/DON-001.webp", description:"Build a box of 6 donuts with repeated flavors allowed.", builder:{ type:"quantity", requiredTotal:6, source:"donutFlavors", verification:"Confirm Grubhub hierarchy" } },
+    { id:"single-donut", category:"donuts", name:"Single Donut", price:1.80, image:"assets/images/gallery-donuts-01.jpg", modifierGroups:[{ id:"flavor", name:"Choose a flavor", required:true, min:1, max:1, optionsSource:"donutFlavors" }] },
+    { id:"charleston-delight", category:"donuts", name:"Charleston Delight Donut", price:1.80, image:"assets/images/gallery-donuts-02.jpg", badge:"Best Seller" },
+    { id:"boston-creme", category:"donuts", name:"Boston Creme Donut", price:1.80, image:"assets/images/menu/DON-028.webp" },
+    { id:"honey-dip", category:"donuts", name:"Honey Dip Donut", price:1.80, image:"assets/images/menu/DON-014.webp" },
+    { id:"blueberry-cake", category:"donuts", name:"Blueberry Cake Donut", price:1.80, image:"assets/images/menu/DON-020.webp" },
+    { id:"cherry-cake", category:"donuts", name:"Cherry Cake Donut", price:1.80, image:"assets/images/menu/DON-021.webp" },
+    { id:"powdered", category:"donuts", name:"Powdered Donut", price:1.80, image:"assets/images/menu/DON-037.webp" },
+    { id:"cinnamon", category:"donuts", name:"Cinnamon Donut", price:1.80, image:"assets/images/menu/DON-038.webp" },
+    { id:"eclair", category:"fancies", name:"Eclair", price:2.79, image:"assets/images/boston-cream-filled.jpg", modifierGroups:[{ id:"flavor", name:"Choose a flavor", required:true, min:1, max:1, options:["Vanilla","Chocolate","Bavarian"] }] },
+    { id:"lady-finger", category:"fancies", name:"Lady Finger", price:2.79, image:"assets/images/menu/FAN-005.webp", modifierGroups:[{ id:"flavor", name:"Choose a flavor", required:true, min:1, max:1, options:["Vanilla","Chocolate","Bavarian"] }] },
+    { id:"apple-fritter", category:"fancies", name:"Apple Fritter", price:3.24, image:"assets/images/fritters-rolls-bearclaws-cinnamon.jpg", badge:"Best Seller" },
+    { id:"cinnamon-roll", category:"fancies", name:"Cinnamon Roll", price:3.24, image:"assets/images/menu/FAN-030.webp" },
+    { id:"cream-horn", category:"fancies", name:"Cream Horn", price:1.79, image:"assets/images/gallery-donuts-07.jpg" },
+    { id:"brownie", category:"fancies", name:"Brownie", price:2.50, image:"assets/images/specialty-chocolate-chip.jpg" },
+    { id:"bagel-cream-cheese", category:"breakfast", name:"Bagel with Cream Cheese", price:2.70, image:"assets/images/feature-coffee-placeholder.jpg", modifierGroups:[{ id:"bagel", name:"Choose a bagel", required:true, min:1, max:1, options:["Plain","Everything","Cinnamon Raisin"], pendingVerification:true }] },
+    { id:"bacon-egg-cheese", category:"breakfast", name:"Bacon, Egg & Cheese Breakfast Sandwich", price:5.50, image:"assets/images/feature-coffee-placeholder.jpg" },
+    { id:"sausage-egg-cheese", category:"breakfast", name:"Sausage, Egg & Cheese Breakfast Sandwich", price:5.50, image:"assets/images/feature-coffee-placeholder.jpg" },
+    { id:"ham-egg-cheese", category:"breakfast", name:"Ham, Egg & Cheese Breakfast Sandwich", price:5.50, image:"assets/images/feature-coffee-placeholder.jpg" },
+    { id:"hot-coffee", category:"coffee", name:"Hot Coffee", price:2.00, priceLabel:"From", image:"assets/images/feature-coffee-placeholder.jpg", modifierGroups:[{ id:"size", name:"Choose a size", required:true, min:1, max:1, options:[{name:"Small",price:2.00},{name:"Medium",price:2.30},{name:"Large",price:2.60}], pendingVerification:true }] },
+    { id:"iced-coffee", category:"coffee", name:"Iced Coffee", price:3.25, priceLabel:"From", image:"assets/images/hero-latte-donuts.jpg", modifierGroups:[{ id:"size", name:"Choose a size", required:true, min:1, max:1, options:[{name:"Regular",price:3.25},{name:"Large",price:3.75}], pendingVerification:true }] },
+    { id:"coffee-carafe", category:"coffee", name:"Coffee Carafe", price:20.00, image:"assets/images/feature-coffee-placeholder.jpg" },
+    { id:"cappuccino", category:"coffee", name:"Cappuccino", price:2.65, priceLabel:"From", image:"assets/images/hero-latte-donuts.jpg", modifierGroups:[{ id:"size", name:"Choose a size", required:true, min:1, max:1, options:["Small","Medium","Large"], pendingVerification:true }] },
+    { id:"milkshake", category:"coffee", name:"Milkshake", price:4.10, priceLabel:"From", image:"assets/images/dessert-table-spread.jpg", modifierGroups:[{ id:"flavor", name:"Choose a flavor", required:true, min:1, max:1, options:["Chocolate","Vanilla","Strawberry"], pendingVerification:true }] },
+    { id:"cookie", category:"cookies", name:"Cookie", price:0.95, priceLabel:"From", image:"assets/images/menu/CK-004.webp", modifierGroups:[{ id:"flavor", name:"Choose a flavor", required:true, min:1, max:1, options:["Chocolate Chip","Double Chocolate","Oatmeal Raisin","Sugar"], pendingVerification:true }] },
+    { id:"cream-filled-cookie", category:"cookies", name:"Cream-Filled Cookie", price:3.49, image:"assets/images/menu/FAN-024.webp" },
+    { id:"holes-dozen", category:"holes", name:"Dozen Donut Holes", price:4.80, image:"assets/images/menu/DH-003.webp" },
+    { id:"holes-30", category:"holes", name:"Box of 30 Donut Holes", price:11.99, image:"assets/images/menu/DH-004.webp" },
+    { id:"holes-45", category:"holes", name:"Box of 45 Donut Holes", price:15.60, image:"assets/images/menu/DH-005.webp" }
+  ]
+};
